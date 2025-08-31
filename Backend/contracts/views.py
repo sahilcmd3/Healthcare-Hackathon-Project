@@ -14,25 +14,25 @@ from .serializers import (
 
 # Equipment Views
 class EquipmentListCreateView(generics.ListCreateAPIView):
-    queryset = Equipment.objects.all()
+    queryset = Equipment.objects.all().order_by('name')
     serializer_class = EquipmentSerializer
 
 class EquipmentRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Equipment.objects.all()
+    queryset = Equipment.objects.all().order_by('name')
     serializer_class = EquipmentSerializer
 
 # Vendor Views
 class VendorListCreateView(generics.ListCreateAPIView):
-    queryset = Vendor.objects.filter(is_active=True)
+    queryset = Vendor.objects.filter(is_active=True).order_by('name')
     serializer_class = VendorSerializer
 
 class VendorRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Vendor.objects.all()
+    queryset = Vendor.objects.all().order_by('name')
     serializer_class = VendorSerializer
 
 # Contract Views
 class ContractListCreateView(generics.ListCreateAPIView):
-    queryset = Contract.objects.all().select_related('equipment', 'vendor').prefetch_related('maintenance_activities')
+    queryset = Contract.objects.all().select_related('equipment', 'vendor').prefetch_related('maintenance_activities').order_by('-created_at')
     
     def get_serializer_class(self):
         if self.request.method == 'POST':
@@ -40,7 +40,7 @@ class ContractListCreateView(generics.ListCreateAPIView):
         return ContractSerializer
 
 class ContractRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Contract.objects.all().select_related('equipment', 'vendor').prefetch_related('maintenance_activities')
+    queryset = Contract.objects.all().select_related('equipment', 'vendor').prefetch_related('maintenance_activities').order_by('-created_at')
     serializer_class = ContractSerializer
 
 # AMC specific views
@@ -48,22 +48,22 @@ class AMCContractListView(generics.ListAPIView):
     serializer_class = ContractSerializer
     
     def get_queryset(self):
-        return Contract.objects.filter(contract_type='AMC').select_related('equipment', 'vendor').prefetch_related('maintenance_activities')
+        return Contract.objects.filter(contract_type='AMC').select_related('equipment', 'vendor').prefetch_related('maintenance_activities').order_by('-created_at')
 
 # CMC specific views
 class CMCContractListView(generics.ListAPIView):
     serializer_class = ContractSerializer
     
     def get_queryset(self):
-        return Contract.objects.filter(contract_type='CMC').select_related('equipment', 'vendor').prefetch_related('maintenance_activities')
+        return Contract.objects.filter(contract_type='CMC').select_related('equipment', 'vendor').prefetch_related('maintenance_activities').order_by('-created_at')
 
 # Maintenance Activity Views
 class MaintenanceActivityListCreateView(generics.ListCreateAPIView):
-    queryset = MaintenanceActivity.objects.all()
+    queryset = MaintenanceActivity.objects.all().order_by('-created_at')
     serializer_class = MaintenanceActivitySerializer
 
 class MaintenanceActivityRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = MaintenanceActivity.objects.all()
+    queryset = MaintenanceActivity.objects.all().order_by('-created_at')
     serializer_class = MaintenanceActivitySerializer
 
 # Dashboard and Analytics Views

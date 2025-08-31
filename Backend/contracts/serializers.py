@@ -60,10 +60,21 @@ class ContractSerializer(serializers.ModelSerializer):
         ]
 
 class ContractCreateSerializer(serializers.ModelSerializer):
+    equipment_id = serializers.PrimaryKeyRelatedField(
+        queryset=Equipment.objects.all(),
+        source='equipment',
+        write_only=True
+    )
+    vendor_id = serializers.PrimaryKeyRelatedField(
+        queryset=Vendor.objects.all(),
+        source='vendor',
+        write_only=True
+    )
+    
     class Meta:
         model = Contract
         fields = [
-            'equipment', 'vendor', 'contract_type', 'start_date', 'end_date',
+            'equipment_id', 'vendor_id', 'contract_type', 'start_date', 'end_date',
             'cost', 'response_time', 'coverage_hours', 'service_frequency',
             'terms_and_conditions', 'special_notes'
         ]
